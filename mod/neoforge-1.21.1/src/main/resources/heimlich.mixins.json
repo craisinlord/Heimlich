@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.craisinlord.heimlich.neoforge.mixin",
+  "plugin": "com.craisinlord.heimlich.neoforge.mixin.HeimlichMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BoundTickingBlockEntityMixin",
+    "ChunkCacheAccess",
+    "ChunkExecutorMixin",
+    "ComparatorMixin",
+    "EntityPortalMixin",
+    "LevelMixin",
+    "MinecraftServerMixin",
+    "OffThreadChunkMixin",
+    "ServerChunkCacheMixin",
+    "ServerLevelMixin"
+  ],
+  "injectors": { "defaultRequire": 0 },
+  "mixinextras": { "minVersion": "0.4.0" }
+}

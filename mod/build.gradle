@@ -1,0 +1,5 @@
+allprojects {
+    group = 'com.craisinlord.heimlich'
+    version = rootProject.mod_version
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+}

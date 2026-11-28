@@ -1,0 +1,24 @@
+plugins { id 'net.neoforged.moddev' version '2.0.148' }
+base { archivesName = "${mod_id}-neoforge-1.21.1" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets {
+    main { java { srcDir project(':core').file('src/main/java') } }
+}
+neoForge {
+    version = neoforge_version_1_21_1
+    mods {
+        heimlich { sourceSet sourceSets.main }
+    }
+    runs {
+        configureEach {
+            if (project.hasProperty('runDir')) { gameDirectory = file(project.property('runDir')) }
+        }
+    }
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+def localBuild = file('local.gradle')
+if (localBuild.exists()) { apply from: localBuild }
