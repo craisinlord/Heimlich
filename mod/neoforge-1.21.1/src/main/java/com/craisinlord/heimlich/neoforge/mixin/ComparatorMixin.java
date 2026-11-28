@@ -30,7 +30,7 @@ public abstract class ComparatorMixin {
 
     @Unique
     private static boolean heimlich$postpone(Level level, BlockPos pos, BlockPos source, Block block) {
-        if (!(level instanceof ServerLevel server) || !Guards.on(Guards.Guard.P1) || !server.getServer().isSameThread()) {
+        if (!(level instanceof ServerLevel server) || !Guards.on(Guards.Guard.COMPARATORS) || !server.getServer().isSameThread()) {
             return false;
         }
         LevelGuards guards = ((GuardedLevel) server).heimlich$guards();

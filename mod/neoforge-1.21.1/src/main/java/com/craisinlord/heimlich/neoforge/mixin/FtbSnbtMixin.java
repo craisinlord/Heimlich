@@ -21,7 +21,7 @@ public abstract class FtbSnbtMixin {
 
     @WrapMethod(method = "write(Ljava/nio/file/Path;Lnet/minecraft/nbt/CompoundTag;)Z", remap = false)
     private static boolean heimlich$sameFile(Path path, CompoundTag nbt, Operation<Boolean> original) {
-        if (Guards.on(Guards.Guard.P12) && SameFiles.unchanged(path, writeLines(nbt))) {
+        if (Guards.on(Guards.Guard.FTB_QUESTS) && SameFiles.unchanged(path, writeLines(nbt))) {
             return true;
         }
         return original.call(path, nbt);

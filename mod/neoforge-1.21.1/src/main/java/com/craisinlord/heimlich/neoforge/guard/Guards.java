@@ -21,7 +21,7 @@ public final class Guards {
     private static final int MAX_REACH = 2;
     private static final Map<BlockEntityType<?>, Set<BlockPos>> FAR_SEEN = new HashMap<>();
     private static final Set<BlockEntityType<?>> FAR = new HashSet<>();
-    private static volatile Set<Guard> active = EnumSet.of(Guard.P1, Guard.P2, Guard.P3, Guard.P10, Guard.P12, Guard.P17, Guard.P21);
+    private static volatile Set<Guard> active = EnumSet.of(Guard.COMPARATORS, Guard.MACHINES, Guard.MACHINE_REACH, Guard.HOLLOWMARCH_STRUCTURES, Guard.FTB_QUESTS, Guard.PORTALS, Guard.MOD_FIXES);
     private static long held;
     private static long comparators;
 
@@ -29,14 +29,14 @@ public final class Guards {
     }
 
     public enum Guard {
-        P1,
-        P2,
-        P3,
-        P10,
-        P11,
-        P12,
-        P17,
-        P21,
+        COMPARATORS,
+        MACHINES,
+        MACHINE_REACH,
+        HOLLOWMARCH_STRUCTURES,
+        OFF_THREAD,
+        FTB_QUESTS,
+        PORTALS,
+        MOD_FIXES,
         LOOSE,
         NO_REPLAY
     }
@@ -90,7 +90,7 @@ public final class Guards {
 
     public static void onChunkWait(ChunkWait wait) {
         ChunkRequest request = wait.request();
-        if (request != null && on(Guard.P3) && wait.source() instanceof BlockEntity blockEntity
+        if (request != null && on(Guard.MACHINE_REACH) && wait.source() instanceof BlockEntity blockEntity
                 && blockEntity.getLevel() instanceof ServerLevel level
                 && level.dimension().location().toString().equals(request.dimension())) {
             ((GuardedLevel) level).heimlich$guards().learn(blockEntity, request.x(), request.z());

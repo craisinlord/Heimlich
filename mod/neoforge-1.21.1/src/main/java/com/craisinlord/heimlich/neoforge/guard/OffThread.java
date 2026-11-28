@@ -36,7 +36,7 @@ public final class OffThread {
     }
 
     public static boolean applies() {
-        return Guards.on(Guards.Guard.P11) && !(Thread.currentThread() instanceof ForkJoinWorkerThread);
+        return Guards.on(Guards.Guard.OFF_THREAD) && !(Thread.currentThread() instanceof ForkJoinWorkerThread);
     }
 
     public static ChunkAccess get(ServerChunkCache cache, int x, int z, ChunkStatus status) {

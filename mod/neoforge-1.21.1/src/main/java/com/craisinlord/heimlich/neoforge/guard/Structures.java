@@ -67,7 +67,7 @@ public final class Structures {
     }
 
     public static boolean ready(Class<?> owner, String namespace, ServerLevel level, ChunkPos pos) {
-        if (!Guards.on(Guard.P10) || !level.getServer().isSameThread()) {
+        if (!Guards.on(Guard.HOLLOWMARCH_STRUCTURES) || !level.getServer().isSameThread()) {
             return true;
         }
         long now = level.getGameTime();
@@ -124,7 +124,7 @@ public final class Structures {
         if (DEFERRED.isEmpty() && EVICTED.isEmpty() && PARKED.isEmpty()) {
             return;
         }
-        if (!Guards.on(Guard.P10)) {
+        if (!Guards.on(Guard.HOLLOWMARCH_STRUCTURES)) {
             handBack(level);
             return;
         }

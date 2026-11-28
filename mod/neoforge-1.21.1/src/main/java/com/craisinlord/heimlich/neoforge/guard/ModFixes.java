@@ -15,7 +15,7 @@ public final class ModFixes {
     }
 
     public static boolean on() {
-        return Guards.on(Guards.Guard.P21);
+        return Guards.on(Guards.Guard.MOD_FIXES);
     }
 
     public static boolean away(BlockGetter getter, BlockPos pos) {

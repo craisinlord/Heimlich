@@ -57,8 +57,8 @@ public final class LevelGuards {
         if (Thread.currentThread() != level.getServer().getRunningThread()) {
             return true;
         }
-        boolean rings = Guards.on(Guard.P2);
-        boolean reach = Guards.on(Guard.P3);
+        boolean rings = Guards.on(Guard.MACHINES);
+        boolean reach = Guards.on(Guard.MACHINE_REACH);
         if (!rings && !reach) {
             return true;
         }

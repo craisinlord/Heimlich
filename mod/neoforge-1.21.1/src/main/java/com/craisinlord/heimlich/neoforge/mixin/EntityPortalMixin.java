@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class EntityPortalMixin {
     @Inject(method = "handlePortal", at = @At("HEAD"))
     private void heimlich$prewarmPortal(CallbackInfo info) {
-        if ((Object) this instanceof ServerPlayer player && Guards.on(Guards.Guard.P17)) {
+        if ((Object) this instanceof ServerPlayer player && Guards.on(Guards.Guard.PORTALS)) {
             PreWarm.portal(player);
         }
     }
